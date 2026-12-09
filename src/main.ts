@@ -16,7 +16,6 @@ import {
   Search, ChevronsUpDown, Menu,
 } from '@lucide/vue';
 import 'vuetify/styles';
-import '@fontsource-variable/manrope';
 import './style.css';
 import App from './App.vue';
 import { prepareVideoAssets } from './video.js';
