@@ -1,26 +1,16 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { CalendarDays, MessageCircle, MessagesSquare, Timer, Flame, Bot, Palette, ImagePlus, UserRound, Settings2, Sparkles, CircleCheck, Trash2 } from '@lucide/vue';
-import { format } from '../composables/useWrapped';
-import type { Stats, WrappedOptions } from '../types';
-const props=defineProps<{settings:WrappedOptions;years:number[];stats:Stats;busy:boolean}>();
+import { CalendarDays, Timer, Palette, ImagePlus, UserRound, Settings2, CircleCheck, Plus } from '@lucide/vue';
+import type { WrappedOptions } from '../types';
+const props=defineProps<{settings:WrappedOptions;years:number[];busy:boolean}>();
 const emit=defineEmits<{change:[Partial<WrappedOptions>];image:[File|null]}>();
 const themes=[{name:'Aurora',value:'aurora',colors:'linear-gradient(110deg,#7762ff,#ddfb65)'},{name:'Oceano',value:'ocean',colors:'linear-gradient(110deg,#126a87,#baffea)'},{name:'Pôr do sol',value:'sunset',colors:'linear-gradient(110deg,#cb4c77,#ffc18b)'}];
-const metrics=computed(()=>[
-  {value:props.stats.userMessages,label:'Mensagens enviadas',icon:MessageCircle},
-  {value:props.stats.assistantMessages,label:'Respostas em texto',icon:Bot},
-  {value:props.stats.conversations,label:'Conversas',icon:MessagesSquare},
-  {value:props.stats.activeDays,label:'Dias ativos',icon:CalendarDays},
-  {value:props.stats.streak,label:'Maior sequência (dias)',icon:Flame},
-  {value:props.stats.estimatedHours,label:'Horas estimadas',icon:Timer},
-]);
 function changeImage(value:File|File[]|null){emit('image',Array.isArray(value)?value[0]||null:value);}
 </script>
 <template>
   <v-card class="panel settings-panel">
     <v-card-text class="panel-content">
-      <div class="panel-heading"><v-icon :icon="Settings2" color="secondary" size="22"/><div><h2>Personalização</h2><p class="muted">Deixe a retrospectiva com a sua cara.</p></div></div>
-      <v-alert v-if="settings.demo" variant="tonal" type="info" density="compact" class="mb-5">Demonstração · todos os números são fictícios.</v-alert>
+      <div class="panel-heading"><v-icon :icon="Settings2" color="primary" size="22"/><div><h2>Personalização</h2><p class="muted">Deixe a retrospectiva com a sua cara.</p></div></div>
+      <v-alert v-if="settings.demo" variant="tonal" type="info" density="compact" class="mb-5">Você está usando dados fictícios.</v-alert>
       <v-row dense>
         <v-col cols="12" sm="6"><v-text-field id="name" :model-value="settings.name" @update:model-value="emit('change',{name:$event||''})" label="Seu nome" placeholder="Ex.: Alex" :prepend-inner-icon="UserRound" maxlength="42" :disabled="busy"/></v-col>
         <v-col cols="12" sm="6"><v-select id="year" :model-value="settings.year" @update:model-value="emit('change',{year:$event})" :items="years" label="Ano da retrospectiva" :prepend-inner-icon="CalendarDays" :disabled="busy"/></v-col>
@@ -41,7 +31,7 @@ function changeImage(value:File|File[]|null){emit('image',Array.isArray(value)?v
       <v-divider class="my-5"/>
       <v-expansion-panels variant="accordion">
         <v-expansion-panel :disabled="busy">
-          <v-expansion-panel-title class="px-0"><v-icon :icon="Sparkles" size="19" color="secondary" class="mr-2"/>Adicionar um destaque pessoal</v-expansion-panel-title>
+          <v-expansion-panel-title class="px-0"><v-icon :icon="Plus" size="19" color="secondary" class="mr-2"/>Adicionar um destaque pessoal</v-expansion-panel-title>
           <v-expansion-panel-text>
             <p class="muted mb-4">Inclua uma conquista, um projeto ou um mascote.</p>
             <v-text-field id="customTitle" :model-value="settings.customTitle" @update:model-value="emit('change',{customTitle:$event||''})" label="Título" maxlength="35" class="mb-3" :disabled="busy"/>
@@ -51,15 +41,6 @@ function changeImage(value:File|File[]|null){emit('image',Array.isArray(value)?v
           </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
-      <v-divider class="my-5"/>
-      <h2 class="mb-4">Seus números</h2>
-      <div class="metrics-grid">
-        <v-card v-for="m in metrics" :key="m.label" rounded="lg" class="metric-card">
-          <v-icon :icon="m.icon" size="19" color="secondary"/>
-          <strong>{{format(m.value)}}</strong><span>{{m.label}}</span>
-        </v-card>
-      </div>
-      <p class="muted text-caption mt-4">Respostas textuais, mensagens únicas e horários no fuso do dispositivo. As horas são uma estimativa; não representam tempo de tela.</p>
     </v-card-text>
   </v-card>
 </template>

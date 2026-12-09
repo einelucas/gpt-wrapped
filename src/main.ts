@@ -29,17 +29,17 @@ const vuetify = createVuetify({
   theme: {
     defaultTheme: 'wrapped',
     themes: {
-      wrapped: { dark: true, colors: {
-        background:'#0b0b14', surface:'#151522', 'surface-variant':'#24233a',
-        primary:'#D9F96E', 'on-primary':'#111322', secondary:'#A99BFF',
-        'on-surface':'#F6F5FF', 'on-background':'#F6F5FF',
-        error:'#FF9DAF', info:'#A99BFF', success:'#D9F96E',
+      wrapped: { dark: false, colors: {
+        background:'#F7F6F0', surface:'#FFFFFF', 'surface-variant':'#EAEAE3',
+        primary:'#222C23', 'on-primary':'#FFFFFF', secondary:'#455D42',
+        'on-surface':'#222C23', 'on-background':'#222C23',
+        error:'#A9293C', info:'#455D42', success:'#326C42',
       }},
     },
   },
   defaults: {
     VBtn: { rounded:'lg', elevation:0, variant:'flat', color:'primary' },
-    VCard: { rounded:'xl', elevation:0, variant:'outlined' },
+    VCard: { rounded:'lg', elevation:0, variant:'outlined' },
     VTextField: { variant:'outlined', density:'comfortable', color:'secondary', hideDetails:'auto' },
     VTextarea: { variant:'outlined', density:'comfortable', color:'secondary', hideDetails:'auto' },
     VSelect: { variant:'outlined', density:'comfortable', color:'secondary', hideDetails:'auto' },
