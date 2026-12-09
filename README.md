@@ -1,8 +1,10 @@
-# GPT Wrapped ✦
+# <img src="docs/gpt-logo.svg" alt="Logo do GPT" width="38" height="38" align="absmiddle"> GPT Wrapped
 
 Seu ano de conversas com o ChatGPT, em um vídeo vertical animado de **60 segundos** (ou a duração que você escolher).
 
-Projeto independente, escrito do zero e inspirado no conceito do [Claude Wrapped](https://github.com/arthurandradefr/claude-wrapped), de Arthur Andrade. Não é um produto oficial da OpenAI. Nenhum trecho do código, mascote ou histórico pessoal de terceiros é distribuído neste repositório.
+Projeto independente, inspirado no **Spotify Wrapped**. Não é afiliado à OpenAI nem ao Spotify.
+
+[**Acessar GPT Wrapped**](https://gpt-wrapped-kohl.vercel.app/)
 
 ## Como usar
 
@@ -63,11 +65,10 @@ ffmpeg -i GPT-Wrapped-2026.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststa
 
 ## Privacidade e limites
 
-Todo o histórico é processado no navegador, sem upload, API, cookies, telemetria ou servidor de análise. O importador mantém apenas uma conversa JSON de cada vez, mais os agregados e IDs necessários à deduplicação. Não inclui mensagens privadas no vídeo. O arquivo ZIP pode ser grande porque costuma trazer anexos: apenas os JSON de conversas interessam. Uma conversa individual acima de 128 Mi caracteres é rejeitada para evitar esgotar memória. Arquivos enormes podem exceder recursos do dispositivo; nesses casos, prefira um computador ou importe os JSON separadamente. Não publique imagens, nomes ou destaques pessoais sem revisar o vídeo.
+O aplicativo não coleta informações pessoais nem o histórico de conversas. Os arquivos e as personalizações são processados localmente no navegador, sem upload, API, cookies, telemetria ou servidor de análise. O importador mantém apenas uma conversa JSON de cada vez, mais os agregados e IDs necessários à deduplicação. Não inclui mensagens privadas no vídeo. O arquivo ZIP pode ser grande porque costuma trazer anexos: apenas os JSON de conversas interessam. Uma conversa individual acima de 128 Mi caracteres é rejeitada para evitar esgotar memória. Arquivos enormes podem exceder recursos do dispositivo; nesses casos, prefira um computador ou importe os JSON separadamente. Não publique imagens, nomes ou destaques pessoais sem revisar o vídeo.
 
 ## Créditos
 
-- Conceito de Wrapped para assistentes de IA: [arthurandradefr/claude-wrapped](https://github.com/arthurandradefr/claude-wrapped).
 - Interface: Vue 3, TypeScript, Vuetify, Lucide e DM Sans (SIL OFL).
 - Ícones de marca: OpenAI (ativo oficial) e GitHub (Simple Icons); marcas de seus respectivos titulares.
 - Implementação original: Canvas 2D, Web Workers e WebCodecs.
