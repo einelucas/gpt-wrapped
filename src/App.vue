@@ -29,7 +29,7 @@ const {settings,stats,availableYears,inStudio,slides,sceneIndex,time,playing,imp
       </v-container>
     </v-main>
     <v-footer color="background" class="app-footer">
-      <div class="footer-inner"><span>GPT Wrapped · Projeto independente, inspirado no Spotify Wrapped. Não afiliado à OpenAI ou ao Spotify.</span><span class="footer-privacy"><v-icon :icon="ShieldCheck" size="16"/> Seus dados ficam no seu dispositivo.</span></div>
+      <div class="footer-inner"><span>GPT Wrapped · Projeto independente, inspirado no Spotify Wrapped. Não afiliado à OpenAI ou ao Spotify.</span><span class="footer-privacy"><v-icon :icon="ShieldCheck" size="16"/> Sem coleta de dados pelo aplicativo.</span></div>
     </v-footer>
   </v-app>
 </template>

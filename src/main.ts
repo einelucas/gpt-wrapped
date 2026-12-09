@@ -29,11 +29,11 @@ const vuetify = createVuetify({
   theme: {
     defaultTheme: 'wrapped',
     themes: {
-      wrapped: { dark: false, colors: {
-        background:'#F7F6F0', surface:'#FFFFFF', 'surface-variant':'#EAEAE3',
-        primary:'#222C23', 'on-primary':'#FFFFFF', secondary:'#455D42',
-        'on-surface':'#222C23', 'on-background':'#222C23',
-        error:'#A9293C', info:'#455D42', success:'#326C42',
+      wrapped: { dark: true, colors: {
+        background:'#0D0D15', surface:'#171722', 'surface-variant':'#242435',
+        primary:'#D9F96E', 'on-primary':'#15171B', secondary:'#ADA4F4',
+        'on-surface':'#F6F5FF', 'on-background':'#F6F5FF',
+        error:'#FF9DAF', info:'#ADA4F4', success:'#D9F96E',
       }},
     },
   },

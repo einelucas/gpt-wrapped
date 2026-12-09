@@ -29,7 +29,7 @@ function drop(e:DragEvent){dragging.value=false;select([...(e.dataTransfer?.file
         <div class="hero-actions">
           <v-btn :disabled="busy" variant="text" color="primary" :prepend-icon="Play" :append-icon="ArrowRight" class="demo-action" @click="emit('demo')">Experimentar com dados fictícios</v-btn>
         </div>
-        <div class="privacy-note"><v-icon :icon="LockKeyhole" size="17"/><span>Seus arquivos nunca saem do seu dispositivo.</span></div>
+        <div class="privacy-note"><v-icon :icon="LockKeyhole" size="17"/><span><strong>Não coletamos nenhuma informação sua.</strong> Seu histórico e suas personalizações são processados localmente no navegador, sem envio ao servidor.</span></div>
       </div>
       <ExampleArtwork/>
     </div>

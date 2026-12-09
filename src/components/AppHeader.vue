@@ -12,7 +12,7 @@ const logo = import.meta.env.BASE_URL + 'openai-blossom-white.svg';
       </a>
       <span class="header-label">Sua retrospectiva com IA</span>
       <v-spacer/>
-      <v-btn href="https://github.com/einelucas/gpt-wrapped" target="_blank" rel="noopener noreferrer" variant="text" color="primary" class="github-button" aria-label="Repositório no GitHub">
+      <v-btn href="https://github.com/einelucas/gpt-wrapped" target="_blank" rel="noopener noreferrer" variant="text" color="white" class="github-button" aria-label="Repositório no GitHub">
         <template #prepend><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path :d="siGithub.path"/></svg></template>
         <span>GitHub</span><v-icon :icon="ExternalLink" size="14" class="ml-2 github-external"/>
       </v-btn>
