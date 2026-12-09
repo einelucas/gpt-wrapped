@@ -48,7 +48,7 @@ export function useWrapped(){
     if(time.value>=settings.duration){time.value=settings.duration-.001;draw();pause();return;}draw();raf=requestAnimationFrame(tick);}
   function togglePlay(){if(playing.value){pause();return;}if(time.value>=settings.duration-.1)time.value=0;playing.value=true;previous=0;raf=requestAnimationFrame(tick);}
   function seek(t:number){pause();time.value=Math.min(settings.duration-.001,Math.max(0,t));draw();}
-  function navigateScene(direction:number){const i=Math.min(slides.value.length-1,Math.max(0,sceneIndex.value+direction));if(slides.value[i])seek(slides.value[i].start+Math.min(1.45,slides.value[i].dur*.45));}
+  function navigateScene(direction:number){const i=Math.min(slides.value.length-1,Math.max(0,sceneIndex.value+direction));if(slides.value[i])seek(slides.value[i].start+Math.min(2.2,slides.value[i].dur*.65));}
   function refresh(){pause();clearDownload();setStatus(exportStatus);time.value=Math.min(time.value,settings.duration-.001);nextTick(draw);}
   watch(settings,refresh,{deep:true});
   async function setImage(file:File|null){

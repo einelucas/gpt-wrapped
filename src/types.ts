@@ -10,4 +10,4 @@ export interface WrappedOptions {
   customTitle:string; customText:string; demo:boolean;
 }
 export interface Status { text:string; error:boolean }
-export interface VideoSlide { tag:string; value:string|number; title:string; detail:string; weight:number; kind?:string; start:number; dur:number }
+export interface VideoSlide { tag:string; value:string|number; title:string; detail:string; weight:number; kind?:string; bg?:string; tone?:number; numberTone?:number; start:number; dur:number }

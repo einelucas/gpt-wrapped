@@ -19,6 +19,7 @@ import 'vuetify/styles';
 import '@fontsource-variable/manrope';
 import './style.css';
 import App from './App.vue';
+import { prepareVideoAssets } from './video.js';
 
 const vuetify = createVuetify({
   components: { VApp, VAppBar, VAppBarTitle, VMain, VFooter, VContainer, VRow, VCol,
@@ -60,4 +61,4 @@ const vuetify = createVuetify({
     sets:{lucide:{component:props=>h(props.tag,{},[h(typeof props.icon==='object'||typeof props.icon==='function'?props.icon:Info,{size:20,'aria-hidden':true})])}},
   },
 });
-createApp(App).use(vuetify).mount('#app');
+prepareVideoAssets().catch(console.warn).finally(()=>createApp(App).use(vuetify).mount('#app'));

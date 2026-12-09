@@ -18,7 +18,7 @@ onMounted(()=>{
     <div class="art-top"><span>GPT / WRAPPED</span><span>{{year}} <v-icon :icon="ArrowUpRight" size="15"/></span></div>
     <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
     <div class="art-frames">
-      <div class="art-frame art-detail"><canvas ref="detail" width="360" height="640" aria-label="Exemplo: dias de atividade, com dados fictícios"></canvas></div>
+      <div class="art-frame art-detail"><canvas ref="detail" width="360" height="640" aria-label="Exemplo: sequência de dias, com dados fictícios"></canvas></div>
       <div class="art-frame art-cover"><canvas ref="cover" width="360" height="640" aria-label="Exemplo: abertura do vídeo Wrapped"></canvas></div>
     </div>
     <figcaption class="art-caption"><span>Uma retrospectiva em movimento.</span><span>EXEMPLO · 9:16</span></figcaption>
