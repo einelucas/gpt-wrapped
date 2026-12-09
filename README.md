@@ -29,6 +29,7 @@ Abra a URL exibida pelo Vite. Para uma versão estática:
 
 ```bash
 npm test
+npm run typecheck
 npm run build
 npm run preview
 ```
@@ -67,6 +68,8 @@ Todo o histórico é processado no navegador, sem upload, API, cookies, telemetr
 ## Créditos
 
 - Conceito de Wrapped para assistentes de IA: [arthurandradefr/claude-wrapped](https://github.com/arthurandradefr/claude-wrapped).
+- Interface: Vue 3, TypeScript, Vuetify, Lucide e Manrope (Fontsource, OFL).
+- Ícones de marca: OpenAI (ativo oficial) e GitHub (Simple Icons); marcas de seus respectivos titulares.
 - Implementação original: Canvas 2D, Web Workers e WebCodecs.
 - Dependências: Vite, zip.js (BSD-3-Clause), mp4-muxer (MIT; biblioteca legada, usada nesta versão para empacotamento H.264).
 

@@ -50,6 +50,7 @@ function bars(ctx,slides,idx,t){
     ctx.fillRect(72+j*w,110,(w-8)*p,6);
   }
 }
+/** @param {HTMLCanvasElement} canvas @param {import("./types").VideoSlide[]} slides @param {import("./types").WrappedOptions} options @param {number} t @param {ImageBitmap|null} image */
 export function drawFrame(canvas, slides, options, t, image=null){
   const ctx=canvas.getContext('2d',{alpha:false});
   const [bg,fg,accent,glow,pale]=themes[options.theme]||themes.aurora;

@@ -1,42 +1,15 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Transforme suas conversas do ChatGPT em uma retrospectiva pessoal. Privado, gratuito e feito no seu navegador."><title>GPT Wrapped — Sua história com IA</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b14">
+  <meta name="description" content="Transforme suas conversas do ChatGPT em uma retrospectiva pessoal. Privado, gratuito e feito no seu navegador.">
+  <title>GPT Wrapped — Sua história com IA</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+</head>
 <body>
-<header class="header"><a class="brand" href="./" aria-label="GPT Wrapped"><span class="brandmark">✦</span> GPT<span>Wrapped</span></a><span class="privacy"><span class="dot"></span> Seu histórico fica com você</span><a class="repository" href="https://github.com/einelucas/gpt-wrapped" target="_blank" rel="noopener noreferrer">GitHub ↗</a></header>
-<main>
-<section id="welcome" class="welcome">
-  <div class="intro"><span class="eyebrow">SEU ANO, SUAS CONVERSAS</span><h1>Toda conversa<br>conta uma <em>história.</em></h1><p>Transforme o seu histórico do ChatGPT em um vídeo vertical personalizado, pronto para compartilhar. Sem conta, sem API e sem enviar suas conversas.</p>
-  <div class="benefits"><span>✦ Vídeo de 60 segundos</span><span>◎ Estatísticas reais</span><span>◇ Processado localmente</span></div></div>
-  <section class="import-panel"><div class="step-label">01 <span>IMPORTAR HISTÓRICO</span></div><h2>Pronto para revisitar seu ano?</h2><p>Selecione o ZIP da exportação do ChatGPT ou os arquivos de conversas JSON.</p>
-  <label id="drop" class="drop" for="files"><div class="upload-icon">↥</div><strong>Solte seus arquivos aqui</strong><span>ou clique para selecionar</span><small>ZIP ou JSON · aceita múltiplos arquivos JSON</small></label>
-  <input id="files" class="sr-only" type="file" accept=".zip,.json,application/zip,application/json" multiple>
-  <div id="import-status" class="status" role="status" aria-live="polite" hidden></div><progress id="import-progress" max="100" value="0" hidden></progress><button id="cancel-import" class="secondary" hidden>Cancelar importação</button>
-  <button id="demo" class="secondary">Experimentar com dados fictícios</button>
-  <details><summary>Como exportar meu histórico?</summary><ol><li>Abra o ChatGPT e vá em Configurações.</li><li>Em Controles de dados, solicite a exportação.</li><li>Baixe o ZIP recebido por e-mail e importe aqui.</li></ol><p>Você também pode extrair somente os arquivos <code>conversations*.json</code>. O conteúdo de fotos e outros anexos não é necessário.</p></details>
-  </section>
-</section>
-<section id="studio" hidden>
-<div class="studio-heading"><div><span class="eyebrow">02 / PERSONALIZAR</span><h1>Seu Wrapped<span class="period">.</span></h1><p>Escolha o que aparece e confira antes de compartilhar.</p></div><button id="reset" class="secondary">← Importar outro histórico</button></div>
-<div class="studio-grid"><section class="settings panel">
-  <div id="demo-banner" class="status demo-banner" hidden>Modo demonstração: todos os números são fictícios.</div>
-  <div class="form-grid">
-    <label>Seu nome <input id="name" type="text" maxlength="42" placeholder="Ex.: Alex (opcional)"></label>
-    <label>Ano da retrospectiva <select id="year"></select></label>
-    <label>Duração <select id="duration"><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60" selected>60 segundos</option><option value="75">75 segundos</option><option value="90">90 segundos</option></select></label>
-    <label>Qualidade <select id="resolution"><option value="1080" selected>Full HD · 1080 × 1920</option><option value="720">HD · 720 × 1280</option></select></label>
-  </div>
-  <fieldset><legend>Paleta</legend><div class="themes">
-  <label class="theme-option"><input type="radio" name="theme" value="aurora" checked><span class="swatch aurora"></span>Aurora</label>
-  <label class="theme-option"><input type="radio" name="theme" value="ocean"><span class="swatch ocean"></span>Oceano</label>
-  <label class="theme-option"><input type="radio" name="theme" value="sunset"><span class="swatch sunset"></span>Pôr do sol</label></div></fieldset>
-  <details class="custom"><summary>+ Adicionar um destaque pessoal</summary><p>Opcional: inclua um projeto, mascote ou conquista. Você controla o texto.</p><label>Título <input id="customTitle" maxlength="35" placeholder="Ex.: Meu projeto"></label><label>Mensagem <textarea id="customText" maxlength="110" rows="2" placeholder="Uma conquista que marcou meu ano"></textarea></label><label>Imagem (opcional) <input id="customImage" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="remove-image" class="secondary" hidden>Remover imagem</button></details>
-  <div class="metrics"><h2>Seus números</h2><div id="metrics" class="metric-grid"></div><p class="fine">Respostas textuais, mensagens únicas e horários no fuso do dispositivo. As horas são uma estimativa; não representam tempo de tela. Não calculamos tokens ou custos.</p></div>
-</section>
-<section class="preview panel"><div class="preview-head"><span class="step-label">03 <span>PRÉVIA</span></span><span class="pill">9:16</span></div><div class="phone"><canvas id="canvas" width="540" height="960" aria-label="Prévia do vídeo"></canvas></div><div class="controls"><button id="play" class="secondary" aria-label="Reproduzir vídeo">▶︎</button><input id="seek" type="range" min="0" max="60" step="0.05" value="0" aria-label="Posição do vídeo"><output id="time">00 / 60 s</output></div><div class="scene-controls"><button id="prev" class="secondary">← Cena</button><span id="scene-label"></span><button id="next" class="secondary">Cena →</button></div>
-<button id="export" class="primary">↓ Gerar meu vídeo</button><div id="export-status" class="status" role="status" aria-live="polite" hidden></div><progress id="export-progress" max="100" value="0" hidden></progress><button id="cancel-export" class="secondary" hidden>Cancelar</button><a id="download" class="primary download" hidden>↓ Baixar vídeo</a><p class="fine">MP4 quando suportado pelo navegador; WebM como alternativa. O vídeo não contém áudio. Mantenha esta aba aberta durante a geração.</p>
-</section></div>
-</section>
-</main>
-<footer>Projeto independente · Não afiliado à OpenAI · Inspirado no conceito de retrospectivas e no Claude Wrapped de Arthur Andrade.</footer>
-<script type="module" src="/src/main.js"></script>
-</body></html>
+  <div id="app"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
