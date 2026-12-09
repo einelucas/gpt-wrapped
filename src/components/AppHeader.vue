@@ -8,7 +8,7 @@ const logo = import.meta.env.BASE_URL + 'openai-blossom-white.svg';
     <div class="header-inner">
       <a href="./" class="brand" aria-label="GPT Wrapped, início">
         <span class="brand-logo"><img :src="logo" alt="Logo do GPT" width="64" height="64"></span>
-        <span class="brand-name">GPT Wrapped<span>.</span></span>
+        <span class="brand-name"><span class="brand-gpt">GPT</span> <span class="brand-wrapped">Wrapped<span>.</span></span></span>
       </a>
       <span class="header-label">Sua retrospectiva com IA</span>
       <v-spacer/>
